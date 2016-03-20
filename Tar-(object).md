@@ -14,7 +14,8 @@ The Tar object is a wrapper of a single blob. Intended to be like-a-blob represe
 * [GenerateHeadBlob()](targenerateheadblob)
 * [GenerateTailPadBlob()](targeneratetialpadblob)
 * [GenerateTarBlob()](targeneratetarblob)
-* IsClosed()
+* [IsClosed()](#tarisclosed)
+* [Slice()](#tarslice)
 
 ## Constructor
 ###Tar(blob, filename)
@@ -52,12 +53,9 @@ The Tar object is a wrapper of a single blob. Intended to be like-a-blob represe
 ###tar.GenerateTarBlob()
 [tar.GenerateTarBlob()](targeneratetarblob) returns a new() [blob that contains a correct tar file](TarBlob) for the object's blob. [tar.IsClosed()](#tarisclosed)='false', or GenerateTarBlob() will return null.
 ###tar.IsClosed()
-[tar.IsClosed()](#tarisclosed) emulation of the blob method. Returns [tar.blob](#tarblob).IsClosed() or 'true' if [tar.blob](#tarblob) is unset.
-###tar.Slice()
-[tar.Slice()](#tarslice) emulation of the blob method. Returns [tar.blob](#tarblob).IsClosed() or 'true' if [tar.blob](#tarblob) is unset. Consumes the minimal ram possible, but may use up to 2 times slice size
-
-
-## TarBlob (implied object)
+[tar.IsClosed()](#tarisclosed) emulation of the blob method. Returns null if [tar.blob](#tarblob).IsClosed() or 'true' if [tar.blob](#tarblob) is unset.
+###tar.Slice([start[, end[, contentType]]])
+[tar.Slice()](#tarslice) emulation of the blob method. Returns null if (#tarblob).IsClosed(). Consumes the minimal ram possible, but may use up to 2 times slice size in some cases. This is due to the fact that a temporary sub slice of [tar.blob](#tarblob) may need to be crated if tar.slice() crosses just one the original blob's boundaries.
 
 
 
