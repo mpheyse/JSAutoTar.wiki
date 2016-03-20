@@ -3,7 +3,7 @@ Autotar has several public objects
 ## [Tar](Tar (object))
 A blob wrapper that represents single file tar blob
 
-## Autotar
+## [TarBall](TarBall (object))
 Tar archive builder
 
 ##JSzip
