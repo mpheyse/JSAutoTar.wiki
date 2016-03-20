@@ -1,0 +1,12 @@
+Autotar has several public objects
+
+## Tar
+A blob wrapper that represents single file tar blob
+
+## Autotar
+Tar archive builder
+
+##JSzip
+optional wrapper for drop-in replacement of JSzip with JSAuotar
+
+
