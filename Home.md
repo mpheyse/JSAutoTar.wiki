@@ -7,7 +7,9 @@ tar (short for Tarball) is a simple, old, well supported compression-less archiv
 # Why JSAutotar?
 I've observed other projects using JSZip with compression=0 (compression-less) to bundle a bunch files (blobs) into a downloadable file (blob). The problem is that JSZip when not being used for file compression has been observed to consume O(5n) memory. Autotar is designed to normally use only O(2n) memory, which becomes important when the archives get larger. 
 
-**JSAutotar stated goals are:**
-1. Be a memory efficient (order 2n) replacement for JSZip.compression=0 archives
-2. Implement a Javascript class for generating tar files
-3. attempt destructive-append (removal of original file) to get the memory usage down to just O(n+largest_single_file)
+# JSAutotar stated goals are:
+
+
+*    Be a memory efficient (order 2n) replacement for JSZip.compression=0 archives  
+*    Implement a Javascript class for generating tar files  
+*    Attempt destructive-append (removal of original file) to get the memory usage down to just O(n+largest_single_file)  
