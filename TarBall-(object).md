@@ -1,13 +1,8 @@
 TarBall is a object contain one or more references to [Tar objects](Tar (object)). Like Tar objects, TarlBall is mutable, emulates and can create blob objects.
 
 **Properties**
-* [name](#tarname)
-* [date](#tardate) (optional)
-* [blob](#tarblob)
-* [size](#tarsize) (readonly)
-* [type](#tartype) (readonly)
-* [unix.ownerID](#tarunixownerpid) (optional)
-* [unix.groupID](#tarunixgroupid) (optional)
+* [size](#tarballsize) (readonly)
+* [type](#tarballtype) (readonly)
 
 **Methods**
 * [GenerateHeadBlob()](targenerateheadblob)
@@ -44,27 +39,18 @@ With a TarBall you can build up the tar archive without consuming the memory of 
 
 
 ## Properties
-###tar.size
-[tar.size](#tarsize) is a computed property to emulate blob properties. The value is the size of the [TarBlob](TarBlob-(implied-object)) if [tarball.GenerateTarBlob()](#tarballgeneratetarblob) had been called instead.
-
-[tar.type](#tartype) is a static value to emulate blob properties. Always returns "application/x-tar".
-###tar.unix.ownerID
-[tar.unix.ownerID](#tarunixownerid) is a optional positive integer representing the UID of the File on UNIX filesystem. _undifined_, _null_, or _invalid_ entries are all treated as _null_. Valid range is 0-65534 with pre defined 0=root and 65534=nobody. Tar files have the option to leave UID undefined. Defaults to Undefined
-###tar.unix.groupID
-[tar.unix.groupID](#tarunixgroupid) is a optional positive integer representing the GID of the File on UNIX filesystem. _undifined_, _null_, or _invalid_ entries are all treated as _null_. Valid range is 0-65534 with pre defined 0=wheel/root. Tar files have the option to leave GID undefined. Defaults to Undefined
+###tarball.size
+[tarball.size](#tarballsize) is a computed property to emulate blob properties. The value is the size of the [TarBlob](TarBlob-(implied-object)) if [tarball.GenerateTarBlob()](#tarballgeneratetarblob) had been called instead.
+###tarball.type
+[tarball.type](#tarballtype) is a static value to emulate blob properties. Always returns "application/x-tar".
 
 ## Methods
-
-###tar.GenerateHeadBlob()
-[tar.GenerateHeadBlob()](targenerateheadblob) returns a new() blob that contains a correct 512Byte tar header for the object's blob. [tar.name](#tarname) must be set and [tar.blob](#tarblob).IsClosed()='false', or GenerateHeadBlob() will return null. 
-###tar.GenerateTailPadBlob()
-[tar.GenerateTailPadBlob()](targeneratetialpadblob) returns a new() blob that contains a pad the correct size to make it + the objects blob be divisible by 512bytes. [tar.blob](#tarblob) must be set and [tar.IsClosed()](#tarisclosed)='false', or GenerateTailPadBlob() will return null.
-###tar.GenerateTarBlob()
-[tar.GenerateTarBlob()](targeneratetarblob) returns a new() [blob that contains a correct tar file](TarBlob) for the object's blob. [tar.IsClosed()](#tarisclosed)='false', or GenerateTarBlob() will return null.
-###tar.IsClosed()
-[tar.IsClosed()](#tarisclosed) emulation of the blob method. Returns null if [tar.blob](#tarblob).IsClosed() or 'true' if [tar.blob](#tarblob) is unset.
-###tar.Slice([start[, end[, contentType]]])
-[tar.Slice()](#tarslice) emulation of the blob method. Returns null if (#tarblob).IsClosed(). Consumes the minimal ram possible, but may use up to 2 times slice size in some cases. This is due to the fact that a temporary sub slice of [tar.blob](#tarblob) may need to be crated if tar.slice() crosses just one the original blob's boundaries.
+###tarball.GenerateTarBlob()
+[tarball.GenerateTarBlob()](#tarballgeneratetarblob) returns a new() [blob that contains a correct tar file](TarBlob) for all of the referenced tar objects. If [tarball.IsClosed()](#tarisclosed)='false' will return null.
+###tarball.IsClosed()
+[tarball.IsClosed()](#tarballisclosed) emulation of the blob method. Returns true if any [tar.blob.IsClosed()](Tar (object)#isclosed) returns true.
+###tarball.Slice([start[, end[, contentType]]])
+[tarball.Slice()](#tarballslice) emulation of the blob method. Returns null if [tarball.IsClosed()](#tarballisclosed). Consumes the minimal ram possible (size of the slice), but may use upto an extra copy of two files where the slice ends in the worst case. This is due to the fact that a temporary sub slice of those [tar.blob](Tar (object)#tarblob)s may need to be crated if tar.slice() starts or stops within an original blob's boundaries.
 
 
 
