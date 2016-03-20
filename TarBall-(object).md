@@ -49,7 +49,7 @@ With a TarBall you can build up the tar archive without consuming the memory of 
 
 ## Methods
 ###tarball.GenerateTarBlob()
-[tarball.GenerateTarBlob()](#tarballgeneratetarblob) returns a new() [blob that contains a correct tar file](TarBlob) for all of the referenced tar objects. If [tarball.IsClosed()](#tarisclosed)='false' will return null.
+[tarball.GenerateTarBlob()](#tarballgeneratetarblob) returns a new() [blob that contains a correct tar file](TarBlob) for all of the referenced tar objects. If [tarball.IsClosed()](#tarisclosed)='true' will return null.
 ###tarball.IsClosed()
 [tarball.IsClosed()](#tarballisclosed) emulation of the blob method. Returns true if any [tar.blob.IsClosed()](Tar (object)#tarisclosed) returns true.
 ###tarball.Slice([start[, end[, contentType]]])
