@@ -1,6 +1,6 @@
 Autotar has several public objects
 
-## Tar
+## [Tar](Tar (object))
 A blob wrapper that represents single file tar blob
 
 ## Autotar
