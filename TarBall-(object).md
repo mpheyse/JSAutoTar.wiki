@@ -12,7 +12,7 @@ TarBall is a object contain one or more references to [Tar objects](Tar (object)
 * [Slice()](#tarslice)
 
 ## Intro
-When making small archives, [concatenating TarBlobs](TarBlob) is simple and easy. But when the file count/size gets large the intermediate steps consume a lot of ram.
+When making small archives, [concatenating TarBlobs]((TarBlob-(implied-object))) is simple and easy. But when the file count/size gets large the intermediate steps consume a lot of ram.
 
 
 Lets say we have 100, 2MB image files as a set of File-blobs in memory.  
@@ -26,7 +26,7 @@ If you did it the easy way, one step at a time, sequentially (and the GC didn't 
 This is where **TarBall** comes in. [Tar objects](Tar (object)) are like a TarBlob, can [generate a TarBlob](Tar (object)#targeneratetarblob), but don't contain a copy of the filedata, only a reference.
 
 
-With a TarBall you can build up the tar archive without consuming the memory of the intermediate steps. Then make a [TarBlob](TarBlob) as a simple single command. This has no intermediate blobs, so the Ram used is only 400.05MB (200 for the original blobs, and 200.05 for the tarblob)
+With a TarBall you can build up the tar archive without consuming the memory of the intermediate steps. Then make a [TarBlob]((TarBlob-(implied-object))) as a simple single command. This has no intermediate blobs, so the Ram used is only 400.05MB (200 for the original blobs, and 200.05 for the tarblob)
 
 
 ## Constructor
