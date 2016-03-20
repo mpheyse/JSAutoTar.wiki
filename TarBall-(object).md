@@ -3,13 +3,13 @@ TarBall is a object contain one or more references to [Tar objects](Tar (object)
 **Properties**
 * [size](#tarballsize) (readonly)
 * [type](#tarballtype) (readonly)
+* [count](#tarballcount) (readonly)
 
 **Methods**
-* [GenerateHeadBlob()](targenerateheadblob)
-* [GenerateTailPadBlob()](targeneratetialpadblob)
 * [GenerateTarBlob()](targeneratetarblob)
 * [IsClosed()](#tarisclosed)
 * [Slice()](#tarslice)
+* [Add()](#tarballadd)
 
 ## Intro
 When making small archives, [concatenating TarBlobs](TarBlob-(implied-object)) is simple and easy. But when the file count/size gets large the intermediate steps consume a lot of ram.
@@ -43,6 +43,9 @@ With a TarBall you can build up the tar archive without consuming the memory of 
 [tarball.size](#tarballsize) is a computed property to emulate blob properties. The value is the size of the [TarBlob](TarBlob-(implied-object)) if [tarball.GenerateTarBlob()](#tarballgeneratetarblob) had been called instead.
 ###tarball.type
 [tarball.type](#tarballtype) is a static value to emulate blob properties. Always returns "application/x-tar".
+###tarball.count
+[tarball.count](#tarballcount) is a computed property for the number of [Tar objects](Tar (object)) currently referenced. 
+
 
 ## Methods
 ###tarball.GenerateTarBlob()
@@ -51,7 +54,8 @@ With a TarBall you can build up the tar archive without consuming the memory of 
 [tarball.IsClosed()](#tarballisclosed) emulation of the blob method. Returns true if any [tar.blob.IsClosed()](Tar (object)#tarisclosed) returns true.
 ###tarball.Slice([start[, end[, contentType]]])
 [tarball.Slice()](#tarballslice) emulation of the blob method. Returns null if [tarball.IsClosed()](#tarballisclosed). Consumes the minimal ram possible (size of the slice), but may use upto an extra copy of two files where the slice ends in the worst case. This is due to the fact that a temporary sub slice of those [tar.blob](Tar (object)#tarblob)s may need to be crated if tar.slice() starts or stops within an original blob's boundaries.
-
+###tarball.Add(Tar)
+[tarball.Add()](#tarballadd) adds a reference for _Tar_ to the archive. Check for [tar.name](Tar (object)#tarname) conflicts in existing [Tar objects](Tar (object)). Returns 'true' on success, 'false' on error.
 
 
 
