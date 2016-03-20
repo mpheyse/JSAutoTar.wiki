@@ -1,5 +1,5 @@
 
-The Tar object is a wrapper of a single blob. Intended to be like-a-blob representing a tarred version of the blob  it wraps, but is mutable and memory efficient. While it is not a blob itself it can return either need blob parts or a complete blob that does represent a tarred version of the orginal.
+The Tar object is a wrapper of a single blob. Intended to be like-a-blob representing a tarred version of the blob  it wraps, but is mutable and memory efficient. While it is not a blob itself it can return either need blob parts or a complete blob that does represent a tarred version of the original.
 
 **Properties**
 * [name](#tarname)
@@ -7,13 +7,14 @@ The Tar object is a wrapper of a single blob. Intended to be like-a-blob represe
 * [blob](#tarblob)
 * [size](#tarsize) (readonly)
 * [type](#tartype) (readonly)
-* unix.ownerID (optional)
-* unix.groupID (optional)
+* [unix.ownerID](#tarunixownerpid) (optional)
+* [unix.groupID](#tarunixgroupid) (optional)
 
 **Methods**
-* GenerateHeadBlob()
-* GenerateTailPadBlob()
-* GenerateTarBlob()
+* [GenerateHeadBlob()](targenerateheadblob)
+* [GenerateTailPadBlob()](targeneratetialpadblob)
+* [GenerateTarBlob()](targeneratetarblob)
+* IsClosed()
 
 ## Constructor
 ###Tar(blob, filename)
@@ -26,7 +27,7 @@ The Tar object is a wrapper of a single blob. Intended to be like-a-blob represe
 
 ## Properties
 ###tar.name
-[tar.name](#tarname) is the name of the file in the tar. This can contain a relative path using the UNIX directory slash '/'. Limit is 99 characters. 
+[tar.name](#tarname) is the name of the file in the tar. This can contain a relative path using the UNIX directory slash '/'. Limit is 99 characters, and will be right-truncated.
 * "file.txt"  
 * "subdir/file.txt"
 
@@ -38,11 +39,25 @@ The Tar object is a wrapper of a single blob. Intended to be like-a-blob represe
 [tar.size](#tarsize) is a computed property to emulate blob properties. The value is the size of the [tarblob](#tarblob)
 [tar.type](#tartype) is a static value to emulate blob properties. Always returns "application/x-tar".
 ###tar.unix.ownerID
-[tar.unix.ownerID](#tarunixownerID) is a optional positive integer representing the UID of the File on UNIX filesystem. _undifined_, _null_, or _invalid_ entries are all treated as _null_. Valid range is 0-65534 with 0=root and 65534=nobody, 
+[tar.unix.ownerID](#tarunixownerid) is a optional positive integer representing the UID of the File on UNIX filesystem. _undifined_, _null_, or _invalid_ entries are all treated as _null_. Valid range is 0-65534 with pre defined 0=root and 65534=nobody. Tar files have the option to leave UID undefined. Defaults to Undefined
+###tar.unix.groupID
+[tar.unix.groupID](#tarunixgroupid) is a optional positive integer representing the GID of the File on UNIX filesystem. _undifined_, _null_, or _invalid_ entries are all treated as _null_. Valid range is 0-65534 with pre defined 0=wheel/root. Tar files have the option to leave GID undefined. Defaults to Undefined
+
+## Methods
+
+###tar.GenerateHeadBlob()
+[tar.GenerateHeadBlob()](targenerateheadblob) returns a new() blob that contains a correct 512Byte tar header for the object's blob. [tar.name](#tarname) must be set and [tar.blob](#tarblob).IsClosed()='false', or GenerateHeadBlob() will return null. 
+###tar.GenerateTailPadBlob()
+[tar.GenerateTailPadBlob()](targeneratetialpadblob) returns a new() blob that contains a pad the correct size to make it + the objects blob be divisible by 512bytes. [tar.blob](#tarblob) must be set and [tar.IsClosed()](#tarisclosed)='false', or GenerateTailPadBlob() will return null.
+###tar.GenerateTarBlob()
+[tar.GenerateTarBlob()](targeneratetarblob) returns a new() [blob that contains a correct tar file](TarBlob) for the object's blob. [tar.IsClosed()](#tarisclosed)='false', or GenerateTarBlob() will return null.
+###tar.IsClosed()
+[tar.IsClosed()](#tarisclosed) emulation of the blob method. Returns [tar.blob](#tarblob).IsClosed() or 'true' if [tar.blob](#tarblob) is unset.
+###tar.Slice()
+[tar.Slice()](#tarslice) emulation of the blob method. Returns [tar.blob](#tarblob).IsClosed() or 'true' if [tar.blob](#tarblob) is unset. Consumes the minimal ram possible, but may use up to 2 times slice size
 
 
-
-
+## TarBlob (implied object)
 
 
 
