@@ -22,7 +22,7 @@ To make a tar archive, each file needs to be made into a TarBlob, and then they 
 
 If you did it the easy way, one step at a time, sequentially, (and the GC didn't keep up) you would have 5249 various copies of 2MB files and 5149 copies of the tar headers consuming a whopping 10.25GB of ram!
 
-This is where **TarBall** comes in. [Tar objects](Tar (object)) are like a TarBlob; can [generate a TarBlob](Tar (object)#targeneratetarblob) however they don't contain a copy of the filedata, only a reference. With a TarBall you can build up the tar archive from tar objects and not consume the memory of the intermediate steps. With the assembled TarBall you can make a final [TarBlob](TarBlob-(implied-object)) from just a single simple command. This has no intermediate blobs, so the Ram used is only 400.05MB (200 for the original blobs, and 200.05 for the tarblob)
+This is where **TarBall** comes in. [Tar objects](Tar (object)) are like a TarBlob; can [generate a TarBlob](Tar (object)#targeneratetarblob) however they don't contain a copy of the filedata, only a reference. With a TarBall you can build up the tar archive from tar objects and not consume the memory of the intermediate steps. With the assembled TarBall you can make a final [TarBlob](TarBlob-(implied-object)) from just a single simple command. This has no intermediate blobs, so the ram used is only 400.05MB (200 for the original blobs, and 200.05 for the tarblob)
 
 
 ## Constructor
