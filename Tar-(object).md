@@ -50,13 +50,13 @@ The Tar object is a wrapper for a single blob. Intended to be a blob-like repres
 ###tar.GenerateHeadBlob()
 [tar.GenerateHeadBlob()](targenerateheadblob) returns a new() blob that contains a correct 512Byte tar header for the object's blob. [tar.name](#tarname) must be set and [tar.blob](#tarblob).IsClosed()='false', or GenerateHeadBlob() will return null. 
 ###tar.GenerateTailPadBlob()
-[tar.GenerateTailPadBlob()](targeneratetialpadblob) returns a new() blob that contains a pad the correct size to make it + the objects blob be divisible by 512bytes. [tar.blob](#tarblob) must be set and [tar.IsClosed()](#tarisclosed)='false', or GenerateTailPadBlob() will return null.
+[tar.GenerateTailPadBlob()](targeneratetialpadblob) returns a new() blob that contains a pad the correct size to make it + the objects blob be divisible by 512bytes. [tar.blob](#tarblob) must be set and [tar.IsClosed()](#tarisclosed)='false', or GenerateTailPadBlob() will return _null_.
 ###tar.GenerateTarBlob()
-[tar.GenerateTarBlob()](targeneratetarblob) returns a new() [blob that contains a correct tar file](TarBlob) for the object's blob. [tar.IsClosed()](#tarisclosed)='false', or GenerateTarBlob() will return null.
+[tar.GenerateTarBlob()](targeneratetarblob) returns a new() [blob that contains a correct tar file](TarBlob) for the object's blob. [tar.IsClosed()](#tarisclosed)='false', or GenerateTarBlob() will return _null_.
 ###tar.IsClosed()
-[tar.IsClosed()](#tarisclosed) emulation of the blob method. Returns null if [tar.blob](#tarblob).IsClosed() or 'true' if [tar.blob](#tarblob) is unset.
+[tar.IsClosed()](#tarisclosed) emulation of the blob method. Returns _null_ if [tar.blob](#tarblob).IsClosed() or 'true' if [tar.blob](#tarblob) is unset.
 ###tar.Slice([start[, end[, contentType]]])
-[tar.Slice()](#tarslice) emulation of the blob method. Returns null if [tar.blob](#tarblob).IsClosed(). Consumes the minimal ram possible, but may use up to 2 times slice size in some cases. This is due to the fact that a temporary sub slice of [tar.blob](#tarblob) may need to be crated if tar.slice() crosses just one the original blob's boundaries.
+[tar.Slice()](#tarslice) emulation of the blob method. Returns _null_ if [tar.blob](#tarblob).IsClosed(). Consumes the minimal ram possible, but may use up to 2 times slice size in some cases. This is due to the fact that a temporary sub slice of [tar.blob](#tarblob) may need to be crated if tar.slice() crosses just one the original blob's boundaries.
 
 
 
