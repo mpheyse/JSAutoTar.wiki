@@ -57,8 +57,8 @@ This is where **TarBall** comes in. [Tar objects](Tar (object)) are like a TarBl
 [tarball.Slice()](#tarballslice) emulation of the blob method. Returns null if [tarball.IsClosed()](#tarballisclosed). Consumes the minimal ram possible (size of the slice), but may use upto an extra copy of two files where the slice ends in the worst case. This is due to the fact that a temporary sub slice of those [tar.blob](Tar (object)#tarblob)s may need to be crated if tar.slice() starts or stops within an original blob's boundaries.
 ###tarball.Add([Tar](Tar (object)))
 [tarball.Add()](#tarballadd) adds a reference for _Tar_ to the archive. Check for [tar.name](Tar (object)#tarname) conflicts in existing [Tar objects](Tar (object)). Returns 'true' on success, 'false' on error.
-###tarball.Removed([Tar](Tar (object)))
-[tarball.Removed()](#tarballremoved) remove any reference of _Tar_ from the archive.  Returns 'true' on success, 'false' on error/notfound.
+###tarball.Remove([Tar](Tar (object)))
+[tarball.Remove()](#tarballremove) remove any reference of _Tar_ from the archive.  Returns 'true' on success, 'false' on error/notfound.
 ###tarball.Prune()
 [tarball.Prune()](#tarballPrune) remove all [Tar Objects](Tar (object)) from the archive where [tar.blob.IsClosed()]='true'. If the tarball is then not empty [tarball.IsClosed()](#tarballisclosed) should be 'false'.  Returns a new() tarball object containing the pruned tar objects, or _null_ if no objects were pruned.
 
