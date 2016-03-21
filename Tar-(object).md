@@ -44,6 +44,9 @@ The Tar object is a wrapper for a single blob. Intended to be a blob-like repres
 [tar.unix.ownerID](#tarunixownerid) is an optional positive integer representing the UID of the File on UNIX filesystem. _undefined_, _null_, or _invalid_ entries are all treated as _null_. Valid range is 0-65534 with pre-defined 0=root and 65534=nobody. Tar files have the option to leave UID undefined. Defaults to undefined.
 ###tar.unix.groupID
 [tar.unix.groupID](#tarunixgroupid) is an optional positive integer representing the GID of the File on UNIX filesystem. _undefined_, _null_, or _invalid_ entries are all treated as _null_. Valid range is 0-65534 with pre-defined 0=wheel/root. Tar files have the option to leave GID undefined. Defaults to undefined
+###tar.unix.groupID
+[tar.unix.groupID](#tarunixgroupid) is an optional [numerical string](https://en.wikipedia.org/wiki/File_system_permissions#Numeric_notation) representing the File Permisions on UNIX filesystem. It's format is the same as number string the [chmod command](https://en.wikipedia.org/wiki/Chmod), and does support stickbits and set OID/GID. _undefined_, _null_, or _invalid_ entries are all treated as _null_. Valid range is 0-7777, however the remaining three undocumented octal charterers have been seen in use, and will be allowed (xxx7777). Defaults to undefined
+
 
 ## Methods
 
