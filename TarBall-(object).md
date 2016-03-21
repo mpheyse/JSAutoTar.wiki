@@ -23,6 +23,8 @@ To make a tar archive, each file needs to be made into a TarBlob, and then they 
 If you did it the easy way, one step at a time, sequentially, (and the GC didn't keep up) you would have 5249 various copies of 2MB files and 5149 copies of the tar headers consuming a whopping 10.25GB of ram!
 
 
+Tar ojbects can [generate a TarBlob](Tar (object)#targeneratetarblob) and are like a TarBlob, but don't contain a copy  only a reference.
+
 This is where **TarBall** comes in. [Tar objects](Tar (object)) are like a TarBlob, can [generate a TarBlob](Tar (object)#targeneratetarblob), but don't contain a copy of the filedata, only a reference.
 
 
