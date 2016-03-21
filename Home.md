@@ -12,4 +12,10 @@ I've observed other projects using JSZip with compression=0 (compression-less) t
 
 *    Be a memory efficient (order 2n) replacement for JSZip.compression=0 archives  
 *    Implement a Javascript class for generating tar files  
-*    Attempt destructive-append (removal of original file) to get the memory usage down to just O(n+largest_single_file)  
+*    Improve on O(2n)
+  * Attempt destructive-append (removal of original file) to get the memory usage down to just O(n+largest_single_file)  
+  * Attempt to get webapi URL() / JSsave to work on TarBall objects directly (no omni blob) just the existing blobs and tar headers set to a save-as dialog.
+
+# Where to begin
+Well reading all of this page is a good start.
+From here, the [Objects] page, which lists the objects used in JSAutotar, has them listed in order most new users should read there documentation in.
