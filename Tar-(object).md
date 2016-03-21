@@ -42,7 +42,7 @@ The Tar object is a wrapper for a single blob. Intended to be a blob-like repres
 ###tar.type
 [tar.type](#tartype) is a static value to emulate blob property. Always returns "application/x-tar".
 ###tar.unix.mode
-[tar.unix.mode](#tarunixmode) is an optional [numerical string](https://en.wikipedia.org/wiki/File_system_permissions#Numeric_notation) representing the File Permisions on UNIX filesystem. It's format is the same number string that the [chmod command](https://en.wikipedia.org/wiki/Chmod) uses. It does support stickbits and set OID/GID. _undefined_, _null_, or _invalid_ entries are all treated as _null_. Valid range is 0-7777, however the remaining three undocumented octal characters have been seen in use, and will be allowed (xxx7777). Defaults to undefined
+[tar.unix.mode](#tarunixmode) is an optional [numerical string](https://en.wikipedia.org/wiki/File_system_permissions#Numeric_notation) representing the File Permisions on UNIX filesystem. It's format is the same number string the [chmod command](https://en.wikipedia.org/wiki/Chmod) uses. It does support stickbits and set OID/GID. _undefined_, _null_, or _invalid_ entries are all treated as _null_. Valid range is 0-7777, however the remaining three undocumented octal characters have been seen in use, and will be allowed (xxx7777). Defaults to undefined
 ###tar.unix.ownerID
 [tar.unix.ownerID](#tarunixownerid) is an optional positive integer representing the UID of the File on UNIX filesystem. _undefined_, _null_, or _invalid_ entries are all treated as _null_. Valid range is 0-65534 with pre-defined 0=root and 65534=nobody. Tar files have the option to leave UID undefined. Defaults to undefined.
 ###tar.unix.groupID
