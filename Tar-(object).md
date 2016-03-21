@@ -1,5 +1,5 @@
 
-The Tar object is a wrapper for a single blob. Intended to be a blob-like representation of a tarred version of the blob  it wraps, but is mutable and memory efficient. While it is not a blob itself it can return either the need blob parts or a complete blob that is a tarred version of the original.
+The Tar object is a wrapper for a single blob. Intended to be a blob-like representation of a tarred version of the blob  it wraps, but is mutable and memory efficient. While it is not a blob itself it can return either the needed blob parts or a complete blob that is a tarred version of the original.
 
 **Properties**
 * [name](#tarname)
