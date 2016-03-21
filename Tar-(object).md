@@ -56,7 +56,7 @@ The Tar object is a wrapper for a single blob. Intended to be a blob-like repres
 ###tar.IsClosed()
 [tar.IsClosed()](#tarisclosed) is an emulation of the blob method. Returns [tar.blob](#tarblob).IsClosed() or 'true' if [tar.blob](#tarblob) is unset.
 ###tar.Slice([start[, end[, contentType]]])
-[tar.Slice()](#tarslice) is an emulation of the blob method. Returns _null_ if [tar.blob](#tarblob).IsClosed(). Consumes the minimal amount of ram possible, but may use up to 2 times slice size in some cases. This is due to the fact that a temporary sub slice of [tar.blob](#tarblob) may need to be created if tar.slice() crosses just one of the original blob's boundaries.
+[tar.Slice()](#tarslice) is an emulation of the blob method. Returns _null_ if [tar.blob](#tarblob).IsClosed(). Consumes the minimal amount of ram possible, but may use up to 2 times the slice size in some cases. This is due to the fact that a temporary sub slice of [tar.blob](#tarblob) may need to be created if tar.slice() crosses just one of the original blob's boundaries.
 
 
 
