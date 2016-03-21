@@ -18,7 +18,7 @@ When making small archives, [concatenating TarBlobs](TarBlob-(implied-object)) i
 Lets say we have a hundred, 2MB image files as a set of File-blobs in memory.  
 BLOB00, BLOB01,...BLOB98,BLOB99  at 2MB each should be using about 200MB of memory.  
 
-To make a tar archive, each file needs to be made into a TarBlob, and then they need to get concatenated into a single blob. This would result in three copies of each file existing in memory, along with two copies of each file's tar header in memory. Until all references are closed and the GC catches up. That's 600.1MB used to simply get a 200MB archive file, and thats only if you did all 100 in single massive command.  
+To make a tar archive, each file needs to be made into a TarBlob, and then they need to get concatenated into a single blob. This would result in three copies of each file existing in memory, along with two copies of each file's tar header in memory. Until all references are closed and the Garbage Collector (GC) catches up. That's 600.1MB used to simply get a 200MB archive file, and thats only if you did all 100 in single massive command.  
 
 If you did it the easy way, one step at a time, sequentially (and the GC didn't keep up) you would have 5249 various copies of 2MB files and 5149 copies of the tar headers consuming a wopping 10.25GB of ram!
 
