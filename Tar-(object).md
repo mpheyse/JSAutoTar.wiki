@@ -33,7 +33,7 @@ The Tar object is a wrapper for a single blob. Intended to be a blob-like repres
 * "subdir/file.txt"
 
 ###tar.date
-[tar.date](#tardate) is a date object representing the last modified date of the file.
+[tar.date](#tardate) is a date object representing the last modified date of the file. Defaults to the time when the tar object was created.
 ###tar.blob
 [tar.blob](#tarblob) is a reference to the file's blob or file object
 ###tar.size
