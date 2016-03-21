@@ -39,7 +39,7 @@ The Tar object is a wrapper for a single blob. Intended to be a blob-like repres
 ###tar.size
 [tar.size](#tarsize) is a computed property to emulate the blob property. The value is the size of the [tarblob](#tarblob).
 ###tar.type
-[tar.type](#tartype) is a static value to emulate blob properties. Always returns "application/x-tar".
+[tar.type](#tartype) is a static value to emulate blob property. Always returns "application/x-tar".
 ###tar.unix.ownerID
 [tar.unix.ownerID](#tarunixownerid) is a optional positive integer representing the UID of the File on UNIX filesystem. _undifined_, _null_, or _invalid_ entries are all treated as _null_. Valid range is 0-65534 with pre defined 0=root and 65534=nobody. Tar files have the option to leave UID undefined. Defaults to Undefined
 ###tar.unix.groupID
