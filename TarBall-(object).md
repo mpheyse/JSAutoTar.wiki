@@ -4,12 +4,15 @@ TarBall is a object contain one or more references to [Tar objects](Tar (object)
 * [size](#tarballsize) (readonly)
 * [type](#tarballtype) (readonly)
 * [count](#tarballcount) (readonly)
+* [list](#tarballlist) (readonly)
 
 **Methods**
 * [GenerateTarBlob()](targeneratetarblob)
 * [IsClosed()](#tarisclosed)
 * [Slice()](#tarslice)
 * [Add()](#tarballadd)
+* [Remove()](#tarballremove)
+* [Prune()](#tarballprune)
 
 ## Intro
 When making small archives, [concatenating TarBlobs](TarBlob-(implied-object)) is simple and easy. But when the file count/size gets large the intermediate steps consume a lot of ram.
@@ -41,18 +44,23 @@ This is where **TarBall** comes in. [Tar objects](Tar (object)) are like a TarBl
 [tarball.type](#tarballtype) is a static value to emulate blob properties. Always returns "application/x-tar".
 ###tarball.count
 [tarball.count](#tarballcount) is a computed property for the number of [Tar objects](Tar (object)) currently referenced. 
+###tarball.list
+[tarball.list](#tarballlist) is a readonly array of the [Tar objects](Tar (object))) currently referenced.
 
 
 ## Methods
 ###tarball.GenerateTarBlob()
 [tarball.GenerateTarBlob()](#tarballgeneratetarblob) returns a new() [blob that contains a correct tar file](TarBlob) for all of the referenced tar objects. If [tarball.IsClosed()](#tarisclosed)='true' will return null.
 ###tarball.IsClosed()
-[tarball.IsClosed()](#tarballisclosed) emulation of the blob method. Returns true if any [tar.blob.IsClosed()](Tar (object)#tarisclosed) returns true.
+[tarball.IsClosed()](#tarballisclosed) emulation of the blob method. Returns true if any [tar.blob.IsClosed()](Tar (object)#tarisclosed) returns true or if tarball is currently empty it returns 'true'.
 ###tarball.Slice([start[, end[, contentType]]])
 [tarball.Slice()](#tarballslice) emulation of the blob method. Returns null if [tarball.IsClosed()](#tarballisclosed). Consumes the minimal ram possible (size of the slice), but may use upto an extra copy of two files where the slice ends in the worst case. This is due to the fact that a temporary sub slice of those [tar.blob](Tar (object)#tarblob)s may need to be crated if tar.slice() starts or stops within an original blob's boundaries.
-###tarball.Add(Tar)
+###tarball.Add([Tar](Tar (object)))
 [tarball.Add()](#tarballadd) adds a reference for _Tar_ to the archive. Check for [tar.name](Tar (object)#tarname) conflicts in existing [Tar objects](Tar (object)). Returns 'true' on success, 'false' on error.
-
+###tarball.Removed([Tar](Tar (object)))
+[tarball.Removed()](#tarballremoved) remove any reference of _Tar_ from the archive.  Returns 'true' on success, 'false' on error/notfound.
+###tarball.Prune()
+[tarball.Prune()](#tarballPrune) remove all [Tar Objects](Tar (object)) from the archive where [tar.blob.IsClosed()]='true'. If the tarball is then not empty [tarball.IsClosed()](#tarballisclosed) should be 'false'.  Returns a new() tarball object containing the pruned tar objects, or _null_ if no objects were pruned.
 
 
 
