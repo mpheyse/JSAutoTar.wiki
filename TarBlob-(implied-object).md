@@ -1,4 +1,4 @@
-A TarBlob object is a Blob object containing Tar data. TarBlob isn't formally defined as there isn't a need to, the default definition for blob works fine. However there are convenient characteristics of a blob containing tar data, such that, it can be thought of as a child object.
+A TarBlob object is a Blob object containing Tar data. TarBlob isn't formally defined ,as there isn't a need to since the default definition for blob works fine. However there are convenient characteristics of a blob containing tar data, such that, it can be thought of as a child object.
 
 ##Creating a TarBlob
 There are many ways to make a TarBlob. The simplest is to use [tar.GenerateTarBlob()](Tar (object)#targeneratetarblob) function of a [Tar object](Tar (object)). A TarBlob is made up from three parts; A header, File Data, Tail Padd. So a call of 'new blob([tar.GenerateHeadBlob()](Tar (object)#targenerateheadblob),[tar.blob](Tar (object)#tarblob),[tar.GenerateTailPadBlob()](Tar (object)#targeneratetialpadblob)) creates the same thing.
