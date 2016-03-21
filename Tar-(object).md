@@ -53,7 +53,7 @@ The Tar object is a wrapper for a single blob. Intended to be a blob-like repres
 [tar.GenerateTailPadBlob()](targeneratetialpadblob) returns a new() blob that contains a pad, the correct size, to make, (it + the objects blob) be divisible by 512bytes. [tar.blob](#tarblob) must be set and [tar.IsClosed()](#tarisclosed)='false', or GenerateTailPadBlob() will return _null_.
 
 ###tar.GenerateTailPadBlob()
-[tar.GenerateTailPadBlob()](targeneratetialpadblob) returns a new() blob of size (original object blob + X) that is be divisible by 512bytes. 
+[tar.GenerateTailPadBlob()](targeneratetialpadblob) returns a new() blob of size (original object blob + X) that is divisible by 512bytes. 
 
 
 
