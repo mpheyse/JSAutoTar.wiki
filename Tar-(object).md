@@ -50,7 +50,7 @@ The Tar object is a wrapper for a single blob. Intended to be a blob-like repres
 ###tar.GenerateHeadBlob()
 [tar.GenerateHeadBlob()](targenerateheadblob) returns a new() blob that contains a correct 512Byte tar header for the object's blob. [tar.name](#tarname) must be set and [tar.blob](#tarblob).IsClosed()='false', or GenerateHeadBlob() will return null. 
 ###tar.GenerateTailPadBlob()
-[tar.GenerateTailPadBlob()](targeneratetialpadblob) returns a new() blob that contains a pad the correct size to make it + the objects blob be divisible by 512bytes. [tar.blob](#tarblob) must be set and [tar.IsClosed()](#tarisclosed)='false', or GenerateTailPadBlob() will return _null_.
+[tar.GenerateTailPadBlob()](targeneratetialpadblob) returns a new() blob that contains a pad, the correct size, to make, (it + the objects blob) be divisible by 512bytes. [tar.blob](#tarblob) must be set and [tar.IsClosed()](#tarisclosed)='false', or GenerateTailPadBlob() will return _null_.
 ###tar.GenerateTarBlob()
 [tar.GenerateTarBlob()](targeneratetarblob) returns a new() [blob that contains a correct tar file](TarBlob) for the object's blob. [tar.IsClosed()](#tarisclosed)='false', or GenerateTarBlob() will return _null_.
 ###tar.IsClosed()
