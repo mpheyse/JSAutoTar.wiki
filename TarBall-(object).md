@@ -15,7 +15,7 @@ TarBall is a object contain one or more references to [Tar objects](Tar (object)
 When making small archives, [concatenating TarBlobs](TarBlob-(implied-object)) is simple and easy. But when the file count/size gets large the intermediate steps consume a lot of ram.
 
 
-Lets say we have 100, 2MB image files as a set of File-blobs in memory.  
+Lets say we have a hundred, 2MB image files as a set of File-blobs in memory.  
 BLOB00, BLOB01,...BLOB98,BLOB99  at 2MB each should be using about 200MB of memory.  
 
 To make a tar archive, each file needs to be made into a TarBlob, and then they need to get concatenated into a single blob. This would result in three copies of each file existing in memory, along with two copies of each files tar header in memory. Until all references are closed and the GC catches up. That's 600.1MB used to simply get a 200MB archive file, and thats only if you did all 100 in single massive command.  
