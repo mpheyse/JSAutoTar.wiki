@@ -28,7 +28,7 @@ The Tar object is a wrapper for a single blob. Intended to be a blob-like repres
 
 ## Properties
 ###tar.name
-[tar.name](#tarname) is the name of the file in the tar. This can contain a relative path using the UNIX directory slash '/'. Limit is 99 characters, and will be right-truncated.
+[tar.name](#tarname) is the name of the file in the tar. This can contain a relative path using the UNIX directory slash '/'. Limit is 99 characters, and will be right-truncated (to retain the file extension) to 99 charters if necessary.
 * "file.txt"  
 * "subdir/file.txt"
 
