@@ -41,9 +41,9 @@ The Tar object is a wrapper for a single blob. Intended to be a blob-like repres
 ###tar.type
 [tar.type](#tartype) is a static value to emulate blob property. Always returns "application/x-tar".
 ###tar.unix.ownerID
-[tar.unix.ownerID](#tarunixownerid) is a optional positive integer representing the UID of the File on UNIX filesystem. _undifined_, _null_, or _invalid_ entries are all treated as _null_. Valid range is 0-65534 with pre defined 0=root and 65534=nobody. Tar files have the option to leave UID undefined. Defaults to Undefined
+[tar.unix.ownerID](#tarunixownerid) is an optional positive integer representing the UID of the File on UNIX filesystem. _undefined_, _null_, or _invalid_ entries are all treated as _null_. Valid range is 0-65534 with pre-defined 0=root and 65534=nobody. Tar files have the option to leave UID undefined. Defaults to undefined.
 ###tar.unix.groupID
-[tar.unix.groupID](#tarunixgroupid) is a optional positive integer representing the GID of the File on UNIX filesystem. _undifined_, _null_, or _invalid_ entries are all treated as _null_. Valid range is 0-65534 with pre defined 0=wheel/root. Tar files have the option to leave GID undefined. Defaults to Undefined
+[tar.unix.groupID](#tarunixgroupid) is an optional positive integer representing the GID of the File on UNIX filesystem. _undefined_, _null_, or _invalid_ entries are all treated as _null_. Valid range is 0-65534 with pre-defined 0=wheel/root. Tar files have the option to leave GID undefined. Defaults to undefined
 
 ## Methods
 
