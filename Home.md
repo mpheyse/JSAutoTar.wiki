@@ -11,7 +11,7 @@ I've observed other projects using JSZip with compression=0 (compression-less) t
 
 
 *    Be a memory efficient (order 2n) replacement for JSZip.compression=0 archives  
-*    Implement a Javascript class for generating tar files  
+*    Implement a general purpose Javascript class for generating tar files  
 *    Improve on O(2n)
   * Attempt destructive-append (removal of original file) to get the memory usage down to just O(n+largest_single_file)  
   * Attempt to get webapi URL() / JSsave to work on TarBall objects directly (no omni blob) just the existing blobs and tar headers set to a save-as dialog.
