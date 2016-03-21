@@ -1,5 +1,5 @@
 # What is Autotar?
-Autotar is an option of some FTP servers to On-The-Fly create an archive of a folder, by simply mangling the folder name.  I.E. all the contents of `ftp://ftp.someserver.net/pub/images/` could be download as a single file, by requesting the non-existent file `ftp://ftp.someserver.net/pub/images.tar`  The user would get a images.tar containing every file and directories that exists the the servers images directory.
+Autotar is an option of some FTP servers to On-The-Fly create an archive of a folder, by simply mangling the folder name.  As an example; all the contents of `ftp://ftp.someserver.net/pub/images/` could be download as a single file, by requesting the non-existent file `ftp://ftp.someserver.net/pub/images.tar`  The user would get a images.tar containing every file and directories that exists the the servers images directory.
 
 # What is tar?
 tar (short for Tarball) is a simple, old, well supported compression-less archive format. For more info see [Wikipedia "Tar (computing)"](https://en.wikipedia.org/wiki/Tar_%28computing%29). 
