@@ -1,4 +1,4 @@
-TarBall is a object contain one or more references to [Tar objects](Tar (object)). Like Tar objects, TarBall is mutable and can emulate/create blob objects.
+TarBall is a object to contain one or more references to [Tar objects](Tar (object)). Like Tar objects, TarBall is mutable and can emulate/create blob objects.
 
 **Properties**
 * [size](#tarballsize) (readonly)
