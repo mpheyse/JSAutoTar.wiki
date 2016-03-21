@@ -18,7 +18,7 @@ The Tar object is a wrapper for a single blob. Intended to be a blob-like repres
 * [Slice()](#tarslice)
 
 ## Constructor
-###Tar(blob, filename)
+###tar(blob, filename)
    creates a tar, linked to _blob_, with .name set to _filename_, and date set to Date.now()
 ###tar(blob, filename, date)
    creates a tar, linked to _blob_, with .name set to _filename_, and date set to _date_
