@@ -18,4 +18,4 @@ I've observed other projects using JSZip with compression=0 (compression-less) t
 
 # Where to begin
 Well reading all of this page is a good start.
-From here, the [Objects] page, which lists the objects used in JSAutotar, has them listed in order most new users should read there documentation in.
+From here, the [Objects](Objects) page, which lists the objects used in JSAutotar, has them listed in order most new users should read there documentation in.
