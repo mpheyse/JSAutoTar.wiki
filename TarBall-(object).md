@@ -20,7 +20,7 @@ BLOB00, BLOB01,...BLOB98,BLOB99  at 2MB each should be using about 200MB of memo
 
 To make a tar archive, each file needs to be made into a TarBlob, and then they need to get concatenated into a single blob. This would result in three copies of each file existing in memory, along with two copies of each file's tar header in memory. At least until all references are closed and the Garbage Collector (GC) catches up. That's 600.1MB used to simply get a 200MB archive file, and that's only if you did all 100 tarblobs in single massive command.  
 
-If you did it the easy way, one step at a time, sequentially (and the GC didn't keep up) you would have 5249 various copies of 2MB files and 5149 copies of the tar headers consuming a wopping 10.25GB of ram!
+If you did it the easy way, one step at a time, sequentially, (and the GC didn't keep up) you would have 5249 various copies of 2MB files and 5149 copies of the tar headers consuming a wopping 10.25GB of ram!
 
 
 This is where **TarBall** comes in. [Tar objects](Tar (object)) are like a TarBlob, can [generate a TarBlob](Tar (object)#targeneratetarblob), but don't contain a copy of the filedata, only a reference.
