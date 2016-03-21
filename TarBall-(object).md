@@ -9,6 +9,7 @@ TarBall is a object to contain one or more references to [Tar objects](Tar (obje
 **Methods**
 * [GenerateTarBlob()](targeneratetarblob)
 * [IsClosed()](#tarisclosed)
+* [IsEmpty()](#tarisempty)
 * [Slice()](#tarslice)
 * [Add()](#tarballadd)
 * [Remove()](#tarballremove)
@@ -52,7 +53,9 @@ This is where **TarBall** comes in. [Tar objects](Tar (object)) are like a TarBl
 ###tarball.GenerateTarBlob()
 [tarball.GenerateTarBlob()](#tarballgeneratetarblob) returns a new() [blob that contains a correct tar file](TarBlob) for all of the referenced tar objects. If [tarball.IsClosed()](#tarisclosed)='true' will return null.
 ###tarball.IsClosed()
-[tarball.IsClosed()](#tarballisclosed) emulation of the blob method. Returns 'true' if any [tar.blob.IsClosed()](Tar (object)#tarisclosed) returns true. If the tarball is currently empty it will also return 'true'.
+[tarball.IsClosed()](#tarballisclosed) emulation of the blob method. Returns 'true' if any [tar.blob.IsClosed()](Tar (object)#tarisclosed) returns true or if [tarball.IsEmpty()](#tarballisempty) returns 'true'.
+###tarball.IsEmpty()
+[tarball.IsEmpty()](#tarballisempty) returns 'true' if there are no [Tar objects](Tar (object)) in the tarball.
 ###tarball.Slice([start[, end[, contentType]]])
 [tarball.Slice()](#tarballslice) emulation of the blob method. Returns null if [tarball.IsClosed()](#tarballisclosed). Consumes the minimal ram possible (size of the slice), but may use upto an extra copy of two files where the slice ends in the worst case. This is due to the fact that a temporary sub slice of those [tar.blob](Tar (object)#tarblob)s may need to be crated if tar.slice() starts or stops within an original blob's boundaries.
 ###tarball.Add([Tar](Tar (object)))
