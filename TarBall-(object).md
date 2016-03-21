@@ -25,7 +25,7 @@ If you did it the easy way, one step at a time, sequentially, (and the GC didn't
 
 Tar ojbects can [generate a TarBlob](Tar (object)#targeneratetarblob) which the are simmular to, but don't contain a copy  only a reference.
 
-This is where **TarBall** comes in. [Tar objects](Tar (object)) are like a TarBlob, can [generate a TarBlob](Tar (object)#targeneratetarblob), but don't contain a copy of the filedata, only a reference.
+This is where **TarBall** comes in. [Tar objects](Tar (object)) are like a TarBlob; can [generate a TarBlob](Tar (object)#targeneratetarblob), but don't contain a copy of the filedata, only a reference.
 
 
 With a TarBall you can build up the tar archive without consuming the memory of the intermediate steps. Then make a [TarBlob](TarBlob-(implied-object)) as a simple single command. This has no intermediate blobs, so the Ram used is only 400.05MB (200 for the original blobs, and 200.05 for the tarblob)
